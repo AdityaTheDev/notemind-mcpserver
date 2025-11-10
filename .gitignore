@@ -1,0 +1,17 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+test.py
+proxy.py
+categories.json
+main.py
+expenses.db
+data
+
+
+# Virtual environments
+.venv
