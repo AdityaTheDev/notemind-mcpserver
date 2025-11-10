@@ -17,6 +17,8 @@ It acts as your **AI-powered personal memory vault**, perfect for learners, deve
 
 ---
 ##  claude_desktop_config.json
+
+```bash
 {
   "mcpServers": {
 "NoteMind - AI Notes & Ideas Organizer": {
@@ -40,4 +42,5 @@ It acts as your **AI-powered personal memory vault**, perfect for learners, deve
     }
   }
 }
+ ```
 ---
