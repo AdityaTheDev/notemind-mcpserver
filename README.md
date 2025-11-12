@@ -44,3 +44,6 @@ It acts as your **AI-powered personal memory vault**, perfect for learners, deve
 }
  ```
 ---
+## Remote MCP server
+```https://notemind.fastmcp.app/mcp
+```
