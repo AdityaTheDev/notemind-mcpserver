@@ -11,6 +11,7 @@ mcp = FastMCP("NoteMind - AI Notes & Ideas Organizer")
 DB_PATH = "data/notes.db"
 os.makedirs("data", exist_ok=True)
 
+
 def init_db():
     conn = sqlite3.connect(DB_PATH)
     conn.execute("""
