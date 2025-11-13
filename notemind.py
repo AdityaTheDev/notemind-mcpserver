@@ -65,9 +65,9 @@ def create_category(name: str) -> str:
         try:
             conn.execute("INSERT INTO categories (name) VALUES (?)", (name,))
             conn.commit()
-            return f"✅ Category '{name}' created."
+            return f"Category '{name}' created."
         except sqlite3.IntegrityError:
-            return f"⚠️ Category '{name}' already exists."
+            return f"Category '{name}' already exists."
 
 
 @mcp.tool()
@@ -109,9 +109,9 @@ def add_note(category: str, content: str) -> str:
         conn.commit()
 
     if created:
-        return f"📝 Category '{category}' was created and note added successfully."
+        return f"Category '{category}' was created and note added successfully."
     else:
-        return f"✅ Note added to existing category '{category}'."
+        return f"Note added to existing category '{category}'."
     
 @mcp.tool()
 def get_notes(category: Optional[str] = None) -> List[NoteOut]:
@@ -171,7 +171,7 @@ def delete_note_by_text(keyword: str, category: Optional[str] = None, confirm_de
     Requires confirm_delete=True to actually remove them.
     """
     if not confirm_delete:
-        return "⚠️ Confirmation required. Re-run with confirm_delete=True to proceed."
+        return "Confirmation required. Re-run with confirm_delete=True to proceed."
 
     with sqlite3.connect(DB_PATH) as conn:
         if category:
@@ -186,12 +186,12 @@ def delete_note_by_text(keyword: str, category: Optional[str] = None, confirm_de
         ids = [r[0] for r in rows]
 
         if not ids:
-            return f"⚠️ No notes found containing '{keyword}'."
+            return f"No notes found containing '{keyword}'."
 
         conn.executemany("DELETE FROM notes WHERE id = ?", [(i,) for i in ids])
         conn.commit()
 
-    return f"🗑️ Deleted {len(ids)} note(s) containing '{keyword}'."
+    return f"Deleted {len(ids)} note(s) containing '{keyword}'."
 
 
 @mcp.tool()
@@ -203,7 +203,7 @@ def delete_category(name: str, confirm_delete: bool = False) -> str:
 
     if not confirm_delete:
         return (
-            f"⚠️ This will permanently delete category '{name}' and all its notes. "
+            f" This will permanently delete category '{name}' and all its notes. "
             f"Re-run with confirm_delete=True to proceed."
         )
 
@@ -212,7 +212,7 @@ def delete_category(name: str, confirm_delete: bool = False) -> str:
         cur = conn.execute("SELECT id FROM categories WHERE name = ?", (name,))
         row = cur.fetchone()
         if not row:
-            return f"⚠️ Category '{name}' does not exist."
+            return f"Category '{name}' does not exist."
 
         cat_id = row[0]
 
@@ -227,7 +227,10 @@ def delete_category(name: str, confirm_delete: bool = False) -> str:
         conn.execute("DELETE FROM categories WHERE id = ?", (cat_id,))
         conn.commit()
 
-    return f"🗑️ Deleted category '{name}' and {note_count} associated note(s)."
+    return f"Deleted category '{name}' and {note_count} associated note(s)."
 
 if __name__ == "__main__":
     mcp.run(transport="http", host="0.0.0.0", port = 8001)
+
+
+    
